@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">VARUNA system architecture</title>
+<desc id="d">Browser single-page app calls a FastAPI backend. The routing service generates candidates with time-dependent A-star search, evaluates each with the voyage model and safety, depth and CII analysis, and labels routes. A voyage monitor re-checks the remaining route and reroutes. Data come from Open-Meteo, GDACS, GEBCO and Natural Earth.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8aa0bb"/></marker></defs>
+<rect width="1200" height="560" rx="14" fill="#f6f8fb" stroke="#c8d4e4"/>
+<text x="40" y="44" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#6a7d94" letter-spacing="0.6">CLIENT</text>
+<text x="40" y="196" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#6a7d94" letter-spacing="0.6">ROUTING PIPELINE</text>
+<text x="40" y="432" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#6a7d94" letter-spacing="0.6">DATA SOURCES</text>
+<rect x="40" y="58" width="340" height="92" rx="10" fill="#ffffff" stroke="#c8d4e4" stroke-width="1.2"/>
+<text x="210.0" y="88" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">Browser · Leaflet SPA</text>
+<text x="210.0" y="114" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">route comparison, simulator, CII, data status</text>
+<rect x="430" y="58" width="330" height="92" rx="10" fill="#ffffff" stroke="#c8d4e4" stroke-width="1.2"/>
+<text x="595.0" y="88" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">FastAPI backend</text>
+<text x="595.0" y="114" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">validated REST API, same origin</text>
+<rect x="810" y="58" width="350" height="92" rx="10" fill="#ffffff" stroke="#c8d4e4" stroke-width="1.2"/>
+<text x="985.0" y="88" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">Voyage monitor</text>
+<text x="985.0" y="114" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">re-checks the remaining route, reroutes</text>
+<line x1="380" y1="104" x2="426" y2="104" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="760" y1="104" x2="806" y2="104" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="40" y="210" width="260" height="120" rx="10" fill="#eef3fa" stroke="#2f6db3" stroke-width="1.6"/>
+<text x="170.0" y="240" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">Candidates</text>
+<text x="170.0" y="266" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">4 weighted A* searches</text>
+<text x="170.0" y="287" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">time-dependent costs</text>
+<text x="170.0" y="308" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">land-checked graph</text>
+<rect x="340" y="210" width="260" height="120" rx="10" fill="#eef3fa" stroke="#2f6db3" stroke-width="1.6"/>
+<text x="470.0" y="240" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">Voyage model</text>
+<text x="470.0" y="266" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">speed loss, currents</text>
+<text x="470.0" y="287" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">ETA and fuel</text>
+<text x="470.0" y="308" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">forecast at each ETA</text>
+<rect x="640" y="210" width="260" height="120" rx="10" fill="#eef3fa" stroke="#2f6db3" stroke-width="1.6"/>
+<text x="770.0" y="240" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">Analysis</text>
+<text x="770.0" y="266" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">safety, cyclone exposure</text>
+<text x="770.0" y="287" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">draft / UKC checks</text>
+<text x="770.0" y="308" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">indicative IMO CII</text>
+<rect x="940" y="210" width="220" height="120" rx="10" fill="#eef3fa" stroke="#2f6db3" stroke-width="1.6"/>
+<text x="1050.0" y="240" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">Selection</text>
+<text x="1050.0" y="266" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">labels from metrics</text>
+<text x="1050.0" y="287" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">documented score J</text>
+<line x1="300" y1="270" x2="336" y2="270" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="600" y1="270" x2="636" y2="270" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="900" y1="270" x2="936" y2="270" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M595,150 V180 H250 V206" fill="none" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M985,150 V206" fill="none" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)" stroke-dasharray="6 5"/>
+<text x="972" y="186" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#6a7d94">re-plans from the vessel position</text>
+<rect x="40" y="444" width="260" height="82" rx="10" fill="#ffffff" stroke="#c8d4e4" stroke-width="1.2"/>
+<text x="170.0" y="474" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">Open-Meteo</text>
+<text x="170.0" y="500" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">hourly marine + weather</text>
+<rect x="340" y="444" width="260" height="82" rx="10" fill="#ffffff" stroke="#c8d4e4" stroke-width="1.2"/>
+<text x="470.0" y="474" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">GDACS</text>
+<text x="470.0" y="500" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">cyclone tracks and wind radii</text>
+<rect x="640" y="444" width="260" height="82" rx="10" fill="#ffffff" stroke="#c8d4e4" stroke-width="1.2"/>
+<text x="770.0" y="474" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">GEBCO 2020</text>
+<text x="770.0" y="500" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">gridded bathymetry</text>
+<rect x="940" y="444" width="220" height="82" rx="10" fill="#ffffff" stroke="#c8d4e4" stroke-width="1.2"/>
+<text x="1050.0" y="474" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#17283d">Natural Earth</text>
+<text x="1050.0" y="500" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#4f627a">coastline land mask</text>
+<line x1="170" y1="444" x2="170" y2="392" stroke="#8aa0bb" stroke-width="1.8"/>
+<line x1="470" y1="444" x2="470" y2="392" stroke="#8aa0bb" stroke-width="1.8"/>
+<line x1="770" y1="444" x2="770" y2="392" stroke="#8aa0bb" stroke-width="1.8"/>
+<line x1="1050" y1="444" x2="1050" y2="392" stroke="#8aa0bb" stroke-width="1.8"/>
+<line x1="170" y1="392" x2="1050" y2="392" stroke="#8aa0bb" stroke-width="1.8"/>
+<line x1="170" y1="392" x2="170" y2="334" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="470" y1="392" x2="470" y2="334" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="770" y1="392" x2="770" y2="334" stroke="#8aa0bb" stroke-width="1.8" marker-end="url(#ah)"/>
+</svg>
